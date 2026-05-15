@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "snpcore",
+  "version": "0.1",
+  "license": "GPL-2.0+",
+  "dependencies": [
+    "spdlog",
+    "cli11",
+    "nlohmann-json",
+    "gtest",
+    "openblas"
+  ]
+}

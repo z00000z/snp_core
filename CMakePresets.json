@@ -1,0 +1,67 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "x64-Debug",
+      "displayName": "x64 Debug",
+      "description": "Debug build for x64 using Ninja, MSVC and vcpkg",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/build/install/${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SNP_CORE_BUILD_QA_TESTS": false,
+        "SNP_CORE_WIN32_DPI_AWARE": true
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": ["Windows"]
+        }
+      }
+    },
+    {
+      "name": "x64-Release",
+      "displayName": "x64 Release",
+      "description": "RelWithDebInfo build for x64 using Ninja, MSVC and vcpkg",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/build/install/${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "SNP_CORE_BUILD_QA_TESTS": false,
+        "SNP_CORE_WIN32_DPI_AWARE": true
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": ["Windows"]
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-Debug-build",
+      "configurePreset": "x64-Debug",
+      "displayName": "x64 Debug Build",
+      "description": "Verbose build for x64-Debug",
+      "nativeToolOptions": ["-v"]
+    },
+    {
+      "name": "x64-Release-build",
+      "configurePreset": "x64-Release",
+      "displayName": "x64 Release Build",
+      "description": "Verbose build for x64-Release",
+      "nativeToolOptions": ["-v"]
+    }
+  ]
+}
