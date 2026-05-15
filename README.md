@@ -1,6 +1,6 @@
 # snp_core
 
-C++ DLL 库项目，使用 CMake + vcpkg + Google Test 构建。
+C++ DLL 库项目，支持 CMake + vcpkg 和 CMake + Conan 两种构建方式。
 
 ## 项目结构
 
@@ -19,13 +19,16 @@ snp_core/
 │   └── thread-pool/
 ├── CMakeLists.txt             # 主 CMake 配置
 ├── vcpkg.json                 # vcpkg 依赖配置
-├── build.bat                  # 编译脚本
-└── run.bat                    # 编译并运行测试脚本
+├── conanfile.py               # Conan 依赖配置
+├── build.bat                  # vcpkg 编译脚本
+├── run.bat                    # vcpkg 编译并运行测试脚本
+├── build_conan.bat            # Conan 编译脚本
+└── run_conan.bat              # Conan 编译并运行测试脚本
 ```
 
 ## 快速开始
 
-### 1. 编译项目
+### 方式一：使用 vcpkg（默认）
 
 ```bash
 # 编译 Release 版本（默认）
@@ -33,27 +36,43 @@ snp_core/
 
 # 编译 Debug 版本
 .\build.bat Debug
+
+# 编译并运行测试
+.\run.bat
 ```
 
-### 2. 编译并运行测试
+### 方式二：使用 Conan
 
 ```bash
-# 编译并运行 Release 测试（默认）
-.\run.bat
+# 编译 Release 版本（默认）
+.\build_conan.bat
 
-# 编译并运行 Debug 测试
-.\run.bat d
-.\run.bat Debug
+# 编译 Debug 版本
+.\build_conan.bat Debug
+
+# 编译并运行测试
+.\run_conan.bat
 ```
 
-### 3. 输出文件
+### 输出文件
 
+**vcpkg 构建：**
 ```
 build\x64-Release\
 ├── bin\
 │   ├── snp_core.dll          # DLL 文件
 │   └── snp_core_test.exe     # 测试程序
 └── lib64\
+    └── snp_core.lib          # 导入库（链接用）
+```
+
+**Conan 构建：**
+```
+build_conan\x64-Release\
+├── bin\
+│   ├── snp_core.dll          # DLL 文件
+│   └── snp_core_test.exe     # 测试程序
+└── lib\
     └── snp_core.lib          # 导入库（链接用）
 ```
 
@@ -213,8 +232,9 @@ TEST_F(SnpCoreTest, MultiplyOperation) {
 
 ### 四、编译脚本使用
 
-#### build.bat
+#### vcpkg 方式
 
+**build.bat**
 ```bash
 # 编译 Release（默认）
 .\build.bat
@@ -227,8 +247,7 @@ TEST_F(SnpCoreTest, MultiplyOperation) {
 .\build.bat Release -install
 ```
 
-#### run.bat
-
+**run.bat**
 ```bash
 # 编译并运行 Release 测试（默认）
 .\run.bat
@@ -237,6 +256,59 @@ TEST_F(SnpCoreTest, MultiplyOperation) {
 # 编译并运行 Debug 测试
 .\run.bat d
 .\run.bat Debug
+```
+
+#### Conan 方式
+
+**build_conan.bat**
+```bash
+# 编译 Release（默认）
+.\build_conan.bat
+.\build_conan.bat Release
+
+# 编译 Debug
+.\build_conan.bat Debug
+
+# 编译并运行测试
+.\build_conan.bat Release -run
+```
+
+**run_conan.bat**
+```bash
+# 编译并运行 Release 测试（默认）
+.\run_conan.bat
+.\run_conan.bat r
+
+# 编译并运行 Debug 测试
+.\run_conan.bat d
+.\run_conan.bat Debug
+```
+
+#### Conan 配置说明
+
+**1. 安装 Conan**
+```bash
+pip install conan
+```
+
+**2. 配置 Conan 代理（国内用户）**
+```bash
+# 配置清华镜像
+conan remote add tsinghua https://conan.tuna.tsinghua.edu.cn
+conan remote update conancenter --url=https://conan.tuna.tsinghua.edu.cn
+```
+
+**3. 创建默认 profile（首次使用）**
+```bash
+conan profile detect --force
+```
+
+**4. 修改 conanfile.py 添加依赖**
+```python
+def requirements(self):
+    self.requires("spdlog/1.12.0")
+    self.requires("cli11/2.3.2")
+    # 添加更多依赖...
 ```
 
 ---
